@@ -1,0 +1,127 @@
+{
+  "id": "vintage-story",
+  "name": "Vintage Story Dedicated Server",
+  "version": "1.1.0",
+  "author": "Shenniko",
+  "description": "WindowsGSH module for Vintage Story Dedicated Server.",
+  "url": "https://github.com/WindowsGSH/WindowsGSH.VintageStory",
+  "repository": "https://github.com/WindowsGSH/WindowsGSH.VintageStory",
+  "sourceUrl": "https://github.com/WindowsGSH/WindowsGSH.VintageStory",
+  "color": "#775A42",
+  "moduleApiVersion": "1.0",
+  "minimumWindowsGshVersion": "0.1.0",
+  "type": "csharp",
+  "entry": "WindowsGSH.Modules.VintageStory.VintageStoryModule",
+  "entryPoints": {
+    "start": "VintagestoryServer.exe",
+    "processName": "VintagestoryServer"
+  },
+  "runtime": {
+    "allowsEmbeddedConsole": true,
+    "portIncrements": 1,
+    "queryProtocol": "process",
+    "defaultArguments": ""
+  },
+  "capabilities": {
+    "directConnection": true
+  },
+  "configFields": [
+    {
+      "key": "network.port",
+      "label": "Game Port",
+      "type": "Port",
+      "defaultValue": 42420,
+      "required": true,
+      "minimum": 1,
+      "maximum": 65535,
+      "group": "Network"
+    },
+    {
+      "key": "server.name",
+      "label": "Server Name",
+      "type": "Text",
+      "defaultValue": "Vintage Story Server",
+      "required": true,
+      "group": "Server"
+    },
+    {
+      "key": "server.description",
+      "label": "Description",
+      "type": "Text",
+      "defaultValue": "",
+      "group": "Server"
+    },
+    {
+      "key": "server.welcomeMessage",
+      "label": "Welcome Message",
+      "type": "Text",
+      "defaultValue": "Welcome {0}, may you survive well and prosper",
+      "group": "Server"
+    },
+    {
+      "key": "server.maxPlayers",
+      "label": "Maximum Players",
+      "type": "Number",
+      "defaultValue": 16,
+      "minimum": 1,
+      "maximum": 256,
+      "group": "Server"
+    },
+    {
+      "key": "server.password",
+      "label": "Server Password",
+      "type": "Password",
+      "defaultValue": "",
+      "group": "Security"
+    },
+    {
+      "key": "server.advertise",
+      "label": "Advertise Publicly",
+      "type": "Boolean",
+      "defaultValue": false,
+      "group": "Network"
+    },
+    {
+      "key": "gameplay.allowPvp",
+      "label": "Allow PvP",
+      "type": "Boolean",
+      "defaultValue": true,
+      "group": "Gameplay"
+    },
+    {
+      "key": "gameplay.passTimeWhenEmpty",
+      "label": "Pass Time When Empty",
+      "type": "Boolean",
+      "defaultValue": false,
+      "group": "Gameplay"
+    },
+    {
+      "key": "performance.maxChunkRadius",
+      "label": "Maximum Chunk Radius",
+      "type": "Number",
+      "defaultValue": 12,
+      "minimum": 2,
+      "maximum": 32,
+      "group": "Performance"
+    }
+  ],
+  "ports": [
+    {
+      "id": "game",
+      "name": "Game Port",
+      "protocol": "tcp",
+      "configField": "network.port",
+      "required": true
+    }
+  ],
+  "backupTargets": [
+    {
+      "key": "data",
+      "label": "Server data",
+      "path": "VintagestoryData",
+      "type": "directory",
+      "required": false
+    }
+  ],
+  "addons": []
+}
