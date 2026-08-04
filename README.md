@@ -28,6 +28,8 @@ WindowsGSH launches the server with `--dataPath VintagestoryData` on every start
 
 On the first start, or when an older partial configuration has no role definitions, the module asks Vintage Story itself to generate a complete default config with `--genconfig`, then reapplies the settings selected in WindowsGSH. An incomplete config is retained as `serverconfig.json.windowsgsh-incomplete.bak`; worlds and saves are not changed.
 
+The configuration form also exposes curated new-world defaults for death inventory handling, creature hostility and damage, starting health, hunger, food spoilage, tool durability, temporal storms, map access, and the coordinate HUD. Vintage Story only reads these values from `serverconfig.json` while creating a world. For an existing world, apply the corresponding `/worldconfig` command in the server console instead.
+
 The release channel and requested version are WindowsGSH installation settings. Updating with `latest` follows the selected channel; an exact value remains pinned until changed.
 
 ## Networking
@@ -35,6 +37,8 @@ The release channel and requested version are WindowsGSH installation settings. 
 | Purpose | Default | Protocol | Exposure |
 | --- | ---: | --- | --- |
 | Game traffic | `42420` | TCP | Public; firewall/UPnP eligible |
+
+If the server reaches `Dedicated Server now running` but the master server reports `port not opened`, the game itself started correctly but TCP port `42420` (or the configured replacement) is not reachable from the internet. Confirm the Windows Firewall rule, router port-forward/UPnP mapping, and whether the connection is behind carrier-grade or double NAT.
 
 ## Query, console, and administration
 
