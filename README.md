@@ -24,7 +24,9 @@ An exact version must exist in the selected official channel. The downloaded arc
 
 ## Configuration
 
-WindowsGSH launches the server with `--dataPath VintagestoryData` on every start. There is no separate settings file managed by this module; the server's own configuration under `VintagestoryData` is left untouched.
+WindowsGSH launches the server with `--dataPath VintagestoryData` on every start and manages selected values in `VintagestoryData/serverconfig.json`. Unknown settings and Vintage Story's role definitions are preserved.
+
+On the first start, or when an older partial configuration has no role definitions, the module asks Vintage Story itself to generate a complete default config with `--genconfig`, then reapplies the settings selected in WindowsGSH. An incomplete config is retained as `serverconfig.json.windowsgsh-incomplete.bak`; worlds and saves are not changed.
 
 The release channel and requested version are WindowsGSH installation settings. Updating with `latest` follows the selected channel; an exact value remains pinned until changed.
 

@@ -131,6 +131,8 @@ public sealed class VintageStoryModule :
             throw new FileNotFoundException("VintagestoryServer.exe was not found. Install or update the server first.");
         }
 
+        await EnsureCompleteServerConfigAsync(instance, cancellationToken);
+
         var process = new Process
         {
             StartInfo = await CreateStartInfoAsync(instance, cancellationToken),
@@ -138,6 +140,54 @@ public sealed class VintageStoryModule :
         };
         process.Start();
         return process;
+    }
+
+    private async Task EnsureCompleteServerConfigAsync(ServerInstance instance, CancellationToken cancellationToken)
+    {
+        if (await VintageStorySettings.HasCompleteRoleConfigurationAsync(instance.InstallPath, cancellationToken))
+        {
+            return;
+        }
+
+        var dataPath = Path.Combine(instance.InstallPath, "VintagestoryData");
+        var configPath = Path.Combine(dataPath, "serverconfig.json");
+        Directory.CreateDirectory(dataPath);
+        if (File.Exists(configPath))
+        {
+            File.Copy(configPath, configPath + ".windowsgsh-incomplete.bak", overwrite: true);
+        }
+
+        var generatorInfo = new ProcessStartInfo
+        {
+            FileName = Path.Combine(instance.InstallPath, Runtime.StartPath),
+            WorkingDirectory = instance.InstallPath,
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true
+        };
+        generatorInfo.ArgumentList.Add("--dataPath");
+        generatorInfo.ArgumentList.Add(dataPath);
+        generatorInfo.ArgumentList.Add("--genconfig");
+
+        using var generator = new Process { StartInfo = generatorInfo };
+        if (!generator.Start())
+        {
+            throw new InvalidOperationException("Vintage Story could not start its default configuration generator.");
+        }
+
+        var standardOutput = generator.StandardOutput.ReadToEndAsync(cancellationToken);
+        var standardError = generator.StandardError.ReadToEndAsync(cancellationToken);
+        await generator.WaitForExitAsync(cancellationToken);
+        var output = await standardOutput;
+        var error = await standardError;
+        if (generator.ExitCode != 0 || !await VintageStorySettings.HasCompleteRoleConfigurationAsync(instance.InstallPath, cancellationToken))
+        {
+            var detail = string.Join(" ", new[] { output, error }.Where(value => !string.IsNullOrWhiteSpace(value))).Trim();
+            throw new InvalidOperationException($"Vintage Story failed to generate a complete server configuration (exit code {generator.ExitCode}).{(detail.Length == 0 ? string.Empty : " " + detail)}");
+        }
+
+        await VintageStorySettings.WriteAsync(instance, cancellationToken);
     }
 
     public async Task StopAsync(ServerInstance instance, CancellationToken cancellationToken)
