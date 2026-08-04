@@ -6,19 +6,27 @@
 [![Requires WindowsGSH](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FWindowsGSH%2FWindowsGSH.VintageStory%2Fmain%2FVintageStory.mod%2Fmodule.json%3Fbadge%3Dminimum&query=%24.minimumWindowsGshVersion&prefix=v&label=requires%20WindowsGSH&color=2563EB)](VintageStory.mod/module.json)
 [![Licence](https://img.shields.io/badge/licence-MIT-64748B)](LICENSE.md)
 
-This module launches, monitors, and backs up Vintage Story dedicated servers.
+This module downloads, updates, launches, monitors, and backs up Vintage Story dedicated servers.
 
 ## Status
 
-**NEEDS LIVE TEST.** Executable resolution and launch arguments pass static host validation. End-to-end behavior requires a current live server.
+**NEEDS LIVE TEST.** Official release resolution, safe archive extraction, executable resolution, and launch arguments require end-to-end testing against a current live server.
 
 ## Installation
 
-WindowsGSH does not download Vintage Story. Install or copy the authenticated official Windows package into the server folder yourself, then point WindowsGSH at it; the module launches `VintagestoryServer.exe` directly.
+WindowsGSH resolves releases through Vintage Story's official release API and downloads the official Windows server-only ZIP from `cdn.vintagestory.at`.
+
+- Choose `stable` for recommended releases or `unstable` for preview releases.
+- Leave **Server Version** as `latest` to follow the selected channel.
+- Enter an exact published version, such as `1.22.6`, to pin that release.
+
+An exact version must exist in the selected official channel. The downloaded archive's MD5 value is checked against the official catalogue before extraction. MD5 is used here to detect a damaged or mismatched vendor download; it is not treated as a cryptographic signature.
 
 ## Configuration
 
 WindowsGSH launches the server with `--dataPath VintagestoryData` on every start. There is no separate settings file managed by this module; the server's own configuration under `VintagestoryData` is left untouched.
+
+The release channel and requested version are WindowsGSH installation settings. Updating with `latest` follows the selected channel; an exact value remains pinned until changed.
 
 ## Networking
 
@@ -35,21 +43,23 @@ WindowsGSH reports supervised process state. RCON and remote administration are 
 - Executable: `VintagestoryServer.exe`
 - Data path: `VintagestoryData`
 - Backup target: `VintagestoryData` directory
+- Updates overwrite program files from the official server archive and exclude `VintagestoryData` from replacement.
 
 ## Known limitations
 
 - The configured Game Port is declared to WindowsGSH for host/firewall purposes but is not currently passed to the server process; the actual listening port is whatever the server's own configuration under `VintagestoryData` specifies.
-- Installation is manual; WindowsGSH cannot verify the package is the authenticated official build.
+- Release discovery and downloads require access to `api.vintagestory.at` and `cdn.vintagestory.at`.
+- Updating overlays the official program files. Vendor files removed between releases may remain until a clean reinstall.
 - RCON is not implemented.
 
 ## Beta verification checklist
 
-- [ ] Install an authenticated official Vintage Story package and verify `VintagestoryServer.exe`.
+- [ ] Install latest stable, latest unstable, and an exact published version; verify `VintagestoryServer.exe` and checksum rejection behavior.
 - [ ] Confirm `--dataPath` resolves to `VintagestoryData` and existing configuration is honored.
 - [ ] Start, attach, restart WindowsGSH, stop, and confirm `VintagestoryData` is preserved.
 - [ ] Verify direct connection and player join on the port the server actually listens on.
 - [ ] Test direct and WindowsGSM `serverfiles` imports using Copy and Adopt.
-- [ ] Back up and restore `VintagestoryData`.
+- [ ] Update an existing server and confirm `VintagestoryData`, configuration, worlds, and mods remain intact; then test backup and restore.
 
 ## Support
 
@@ -64,4 +74,4 @@ If you like the work I do and would like to support continued WindowsGSH and mod
 
 ## Trust and source
 
-Modules execute with WindowsGSH's Windows permissions. Review [`VintageStoryModule.cs`](VintageStory.mod/VintageStoryModule.cs), [`module.json`](VintageStory.mod/module.json), and [SECURITY.md](SECURITY.md) before installing. Obtain Vintage Story server files only through your authenticated official Vintage Story account.
+Modules execute with WindowsGSH's Windows permissions. Review [`VintageStoryModule.cs`](VintageStory.mod/VintageStoryModule.cs), [`VintageStoryDownloadClient.cs`](VintageStory.mod/VintageStoryDownloadClient.cs), [`module.json`](VintageStory.mod/module.json), and [SECURITY.md](SECURITY.md) before installing. This module accepts catalogue data only from Vintage Story's official API and server archives only from its HTTPS CDN. See the [official dedicated-server guide](https://wiki.vintagestory.at/Guide:Dedicated_Server) for vendor installation, data-path, networking, and administration guidance.
