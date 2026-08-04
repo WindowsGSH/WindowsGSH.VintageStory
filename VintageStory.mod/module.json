@@ -1,7 +1,7 @@
 {
   "id": "vintage-story",
   "name": "Vintage Story Dedicated Server",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": "Shenniko",
   "description": "WindowsGSH module for Vintage Story Dedicated Server.",
   "url": "https://github.com/WindowsGSH/WindowsGSH.VintageStory",
@@ -26,6 +26,28 @@
     "directConnection": true
   },
   "configFields": [
+    {
+      "key": "installation.channel",
+      "label": "Release Channel",
+      "type": "Select",
+      "defaultValue": "stable",
+      "required": true,
+      "group": "Installation",
+      "options": [
+        "stable",
+        "unstable"
+      ],
+      "description": "Stable is recommended. Unstable builds may contain unfinished changes."
+    },
+    {
+      "key": "installation.version",
+      "label": "Server Version",
+      "type": "Text",
+      "defaultValue": "latest",
+      "required": true,
+      "group": "Installation",
+      "description": "Use latest to follow the selected channel, or enter an exact version published in that channel, such as 1.22.6."
+    },
     {
       "key": "network.port",
       "label": "Game Port",
