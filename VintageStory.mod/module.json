@@ -1,7 +1,7 @@
 {
   "id": "vintage-story",
   "name": "Vintage Story Dedicated Server",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "author": "Shenniko",
   "description": "WindowsGSH module for Vintage Story Dedicated Server.",
   "url": "https://github.com/WindowsGSH/WindowsGSH.VintageStory",
